@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{title}} - Constitutional Compute Framework</title>
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; background:#fafafa; line-height:1.6}
+    .navbar{background:white; border-bottom:1px solid #e5e7eb; padding:12px 0; box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+    .navbar-content{max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between}
+    .navbar-brand{font-size:20px; font-weight:600; color:#1f2937; text-decoration:none}
+    .navbar-nav{display:flex; gap:24px}
+    .navbar-link{color:#6b7280; text-decoration:none; font-weight:500; padding:8px 12px; border-radius:6px; transition:all 0.2s}
+    .navbar-link:hover{background:#f3f4f6; color:#1f2937}
+    .navbar-link.active{background:#3b82f6; color:white}
+    .container{max-width:1200px; margin:0 auto; padding:24px}
+    .breadcrumb{margin-bottom:24px; color:#6b7280; font-size:14px}
+    .breadcrumb a{color:#3b82f6; text-decoration:none}
+    .content{background:white; border-radius:16px; padding:32px; box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+    h1{color:#1f2937; border-bottom:2px solid #3b82f6; padding-bottom:16px; margin-bottom:24px}
+    h2{color:#374151; border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-top:32px}
+    h3{color:#4b5563; margin-top:24px}
+    pre{background:#f3f4f6; padding:16px; border-radius:8px; overflow-x:auto; font-size:14px}
+    code{background:#f3f4f6; padding:2px 6px; border-radius:4px; font-size:14px}
+    pre code{background:none; padding:0}
+    table{width:100%; border-collapse:collapse; margin:16px 0}
+    th,td{border:1px solid #e5e7eb; padding:12px; text-align:left}
+    th{background:#f9fafb; font-weight:600}
+    blockquote{border-left:4px solid #3b82f6; background:#f0f9ff; padding:16px; margin:16px 0; border-radius:0 8px 8px 0}
+    .toc{background:#f9fafb; padding:16px; border-radius:8px; margin-bottom:24px}
+    .toc ul{margin:0; padding-left:20px}
+    .toc a{color:#3b82f6; text-decoration:none}
+    .back-to-top{position:fixed; bottom:24px; right:24px; background:#3b82f6; color:white; padding:12px; border-radius:50%; text-decoration:none; box-shadow:0 2px 8px rgba(0,0,0,0.15); transition:all 0.2s}
+    .back-to-top:hover{background:#2563eb; transform:translateY(-2px)}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="/" class="navbar-brand">🔥 Constitutional Compute Framework</a>
+      <div class="navbar-nav">
+        <a href="/" class="navbar-link">📊 Dashboard</a>
+        <a href="/business-plan" class="navbar-link">💼 Business Plan</a>
+        <a href="/constitution" class="navbar-link">🏛️ Constitution</a>
+        <a href="/paper" class="navbar-link">📄 Research Paper</a>
+        <a href="/reproducibility" class="navbar-link">🔄 Reproducibility</a>
+        <a href="/readme" class="navbar-link">📘 README</a>
+        <a href="/chatbot" class="navbar-link">🤖 AI Assistant</a>
+        <a href="/docs" class="navbar-link">🔗 API Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">🏠 Home</a> / {{title}}
+    </div>
+    
+    <div class="content">
+      {{content|safe}}
+    </div>
+  </div>
+
+  <a href="#" class="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">↑</a>
+
+  <script>
+    // Highlight current page in navbar
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll('.navbar-link');
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPath) {
+        link.classList.add('active');
+      }
+    });
+
+    // Add anchor links to headings
+    document.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(heading => {
+      if (heading.id) {
+        const anchor = document.createElement('a');
+        anchor.href = '#' + heading.id;
+        anchor.style.marginLeft = '8px';
+        anchor.style.color = '#9ca3af';
+        anchor.style.textDecoration = 'none';
+        anchor.style.fontSize = '0.8em';
+        anchor.innerHTML = '🔗';
+        anchor.title = 'Link to this section';
+        heading.appendChild(anchor);
+      }
+    });
+
+    // Show/hide back-to-top button
+    window.addEventListener('scroll', () => {
+      const backToTop = document.querySelector('.back-to-top');
+      if (window.scrollY > 400) {
+        backToTop.style.display = 'block';
+      } else {
+        backToTop.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

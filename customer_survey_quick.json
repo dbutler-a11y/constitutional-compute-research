@@ -1,0 +1,37 @@
+{
+  "title": "Quick Feedback - Constitutional Compute",
+  "description": "2-minute feedback on our concept",
+  "sections": [
+    {
+      "section": "Quick Assessment",
+      "questions": [
+        {
+          "id": "concept_rating",
+          "type": "rating",
+          "question": "How interesting is our concept to you?",
+          "scale": 5,
+          "required": true
+        },
+        {
+          "id": "biggest_value",
+          "type": "multiple_choice",
+          "question": "What's the biggest value we offer?",
+          "options": [
+            "Cost savings",
+            "Constitutional governance",
+            "Multi-provider choice",
+            "Transparency"
+          ],
+          "required": true
+        },
+        {
+          "id": "likelihood_to_try",
+          "type": "rating",
+          "question": "Likelihood to try our service?",
+          "scale": 10,
+          "required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+.PHONY: front back all migrate seed docker test clean
+
+# Load environment variables
+-include .env
+export
+
+# Default values if .env doesn't exist
+BACKEND_PORT ?= 8000
+
+# Development targets
+front:
+	cd app-frontend && npm install && npm run dev
+
+back:
+	cd app-backend && pip install -r requirements.txt && uvicorn app.main:app --reload --port $(BACKEND_PORT)
+
+all:
+	$(MAKE) -j2 front back
+
+# Database operations
+migrate:
+	cd app-backend && alembic upgrade head
+
+seed:
+	cd app-backend && python seed.py
+
+# Docker operations
+docker:
+	docker-compose up --build
+
+docker-down:
+	docker-compose down
+
+# Testing
+test:
+	cd app-backend && pytest
+	cd app-frontend && npm test
+
+# Setup
+setup:
+	cp .env.example .env
+	cd app-backend && pip install -r requirements.txt
+	cd app-frontend && npm install
+	$(MAKE) migrate seed
+
+# Cleanup
+clean:
+	cd app-backend && rm -f dashboard.sqlite3
+	cd app-frontend && rm -rf .next node_modules
+	cd app-backend && rm -rf __pycache__ .pytest_cache

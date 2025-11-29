@@ -1,0 +1,256 @@
+{
+  "title": "Constitutional Compute Framework - Customer Validation Survey",
+  "description": "Help us build the future of AI compute infrastructure",
+  "sections": [
+    {
+      "section": "Background & Current State",
+      "questions": [
+        {
+          "id": "company_info",
+          "type": "multiple_choice",
+          "question": "What best describes your company size?",
+          "options": [
+            "Startup (1-10 people)",
+            "Small (11-50)",
+            "Medium (51-500)",
+            "Enterprise (500+)"
+          ],
+          "required": true
+        },
+        {
+          "id": "role",
+          "type": "text",
+          "question": "What is your role in compute infrastructure decisions?",
+          "required": true
+        },
+        {
+          "id": "current_spend",
+          "type": "multiple_choice",
+          "question": "What's your monthly compute spending?",
+          "options": [
+            "<$1K",
+            "$1K-$10K",
+            "$10K-$100K",
+            "$100K-$1M",
+            ">$1M",
+            "Prefer not to say"
+          ],
+          "required": false
+        },
+        {
+          "id": "primary_use_case",
+          "type": "multiple_choice",
+          "question": "What's your primary AI/ML compute use case?",
+          "options": [
+            "Training large models",
+            "Inference/serving",
+            "Research/experimentation",
+            "Batch processing",
+            "Other"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "section": "Pain Points & Challenges",
+      "questions": [
+        {
+          "id": "biggest_challenges",
+          "type": "multiple_select",
+          "question": "What are your biggest compute infrastructure challenges? (Select all that apply)",
+          "options": [
+            "High costs",
+            "Unpredictable pricing",
+            "Resource availability",
+            "Performance inconsistency",
+            "Vendor lock-in",
+            "Lack of transparency",
+            "Compliance/governance",
+            "Technical complexity",
+            "Poor support"
+          ],
+          "required": true
+        },
+        {
+          "id": "cost_pain",
+          "type": "rating",
+          "question": "How much of a problem are compute costs for your organization?",
+          "scale": 5,
+          "labels": [
+            "Not a problem",
+            "Major problem"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "section": "Constitutional AI Concept",
+      "questions": [
+        {
+          "id": "constitutional_understanding",
+          "type": "rating",
+          "question": "After reading our explanation, how well do you understand 'Constitutional AI governance'?",
+          "scale": 5,
+          "labels": [
+            "Not at all",
+            "Completely"
+          ],
+          "required": true
+        },
+        {
+          "id": "constitutional_value",
+          "type": "rating",
+          "question": "How valuable would constitutional governance be for your organization?",
+          "scale": 5,
+          "labels": [
+            "Not valuable",
+            "Extremely valuable"
+          ],
+          "required": true
+        },
+        {
+          "id": "governance_importance",
+          "type": "multiple_choice",
+          "question": "How important is AI governance/ethics in your infrastructure decisions?",
+          "options": [
+            "Critical factor",
+            "Important consideration",
+            "Nice to have",
+            "Not relevant"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "section": "Product Concept Feedback",
+      "questions": [
+        {
+          "id": "value_prop_rating",
+          "type": "rating",
+          "question": "How compelling is our value proposition (20-40% cost savings + constitutional governance)?",
+          "scale": 5,
+          "labels": [
+            "Not compelling",
+            "Very compelling"
+          ],
+          "required": true
+        },
+        {
+          "id": "feature_priorities",
+          "type": "ranking",
+          "question": "Rank these features by importance to you:",
+          "options": [
+            "Cost optimization",
+            "Provider reliability monitoring",
+            "Constitutional compliance scoring",
+            "Multi-provider orchestration",
+            "Real-time cost tracking",
+            "Workload routing automation",
+            "Transparent pricing",
+            "24/7 support"
+          ],
+          "required": true
+        },
+        {
+          "id": "missing_features",
+          "type": "text",
+          "question": "What important features are we missing?",
+          "required": false
+        }
+      ]
+    },
+    {
+      "section": "Competitive & Purchasing Intent",
+      "questions": [
+        {
+          "id": "current_providers",
+          "type": "multiple_select",
+          "question": "Which compute providers do you currently use?",
+          "options": [
+            "AWS",
+            "Google Cloud",
+            "Microsoft Azure",
+            "Specialized AI providers",
+            "On-premises",
+            "Other"
+          ],
+          "required": true
+        },
+        {
+          "id": "switching_barriers",
+          "type": "multiple_select",
+          "question": "What would prevent you from switching providers?",
+          "options": [
+            "Technical integration effort",
+            "Risk of disruption",
+            "Contractual obligations",
+            "Lack of feature parity",
+            "Team training needs",
+            "Compliance requirements",
+            "Other"
+          ],
+          "required": false
+        },
+        {
+          "id": "purchase_likelihood",
+          "type": "rating",
+          "question": "How likely would you be to try our service?",
+          "scale": 10,
+          "labels": [
+            "Extremely unlikely",
+            "Extremely likely"
+          ],
+          "required": true
+        },
+        {
+          "id": "pilot_interest",
+          "type": "multiple_choice",
+          "question": "Would you be interested in a free pilot program?",
+          "options": [
+            "Yes, definitely",
+            "Yes, maybe",
+            "No, not now",
+            "No, not interested"
+          ],
+          "required": true
+        },
+        {
+          "id": "recommendation",
+          "type": "rating",
+          "question": "How likely would you be to recommend us to others?",
+          "scale": 10,
+          "labels": [
+            "Extremely unlikely",
+            "Extremely likely"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "section": "Additional Feedback",
+      "questions": [
+        {
+          "id": "general_feedback",
+          "type": "text",
+          "question": "Any other thoughts, questions, or feedback?",
+          "required": false
+        },
+        {
+          "id": "contact_follow_up",
+          "type": "multiple_choice",
+          "question": "Can we contact you for follow-up questions?",
+          "options": [
+            "Yes, email me",
+            "Yes, schedule a call",
+            "No, thank you"
+          ],
+          "required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SDLC & Experiments Dashboard - Constitutional Compute Framework</title>
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; background:#fafafa}
+    .navbar{background:white; border-bottom:1px solid #e5e7eb; padding:12px 0; box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+    .navbar-content{max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between}
+    .navbar-brand{font-size:20px; font-weight:600; color:#1f2937; text-decoration:none}
+    .navbar-nav{display:flex; gap:24px}
+    .navbar-link{color:#6b7280; text-decoration:none; font-weight:500; padding:8px 12px; border-radius:6px; transition:all 0.2s}
+    .navbar-link:hover{background:#f3f4f6; color:#1f2937}
+    .navbar-link.active{background:#3b82f6; color:white}
+    .container{max-width:1200px; margin:0 auto; padding:24px}
+    .card{border:1px solid #e5e7eb; border-radius:16px; padding:16px; margin-bottom:16px; box-shadow:0 1px 2px rgba(0,0,0,0.04); background:white}
+    h1{font-size:24px; margin-bottom:8px; color:#1f2937}
+    h3{font-size:18px; margin-bottom:12px; color:#374151}
+    canvas{max-width:100%; height:320px}
+    table{width:100%; border-collapse:collapse}
+    th,td{border-bottom:1px solid #eee; padding:8px; text-align:left}
+    th{background:#f9fafb; font-weight:600}
+    .muted{color:#6b7280; font-size:12px; margin-top:8px}
+    .stats{display:flex; gap:16px; margin-bottom:16px}
+    .stat{flex:1; text-align:center; padding:12px; background:#f0f9ff; border-radius:8px}
+    .stat-value{font-size:20px; font-weight:600; color:#0369a1}
+    .stat-label{font-size:12px; color:#64748b; margin-top:4px}
+    .quick-links{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:12px; margin-bottom:16px}
+    .quick-link{display:block; padding:12px; background:white; border:1px solid #e5e7eb; border-radius:8px; text-decoration:none; color:#374151; transition:all 0.2s}
+    .quick-link:hover{border-color:#3b82f6; box-shadow:0 2px 4px rgba(59, 130, 246, 0.1)}
+    .quick-link-title{font-weight:600; margin-bottom:4px}
+    .quick-link-desc{font-size:12px; color:#6b7280}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="/" class="navbar-brand">🔥 Constitutional Compute Framework</a>
+      <div class="navbar-nav">
+        <a href="/" class="navbar-link active">📊 Dashboard</a>
+        <a href="/business-plan" class="navbar-link">💼 Business Plan</a>
+        <a href="/constitution" class="navbar-link">🏛️ Constitution</a>
+        <a href="/paper" class="navbar-link">📄 Research Paper</a>
+        <a href="/reproducibility" class="navbar-link">🔄 Reproducibility</a>
+        <a href="/readme" class="navbar-link">📘 README</a>
+        <a href="/chatbot" class="navbar-link">🤖 AI Assistant</a>
+        <a href="/docs" class="navbar-link">🔗 API Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>🔥 SDLC & Experiments Dashboard</h1>
+  
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value" id="totalExps">-</div>
+      <div class="stat-label">Total Experiments</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="avgScore">-</div>
+      <div class="stat-label">Avg SDLC Score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="lastScore">-</div>
+      <div class="stat-label">Latest Score</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Quick Links</h3>
+    <div class="quick-links">
+      <a href="/business-plan" class="quick-link">
+        <div class="quick-link-title">💼 Business Plan</div>
+        <div class="quick-link-desc">ConstitutionalAI company strategy and market analysis</div>
+      </a>
+      <a href="/constitution" class="quick-link">
+        <div class="quick-link-title">🏛️ Compute Constitution</div>
+        <div class="quick-link-desc">Seven principles for ethical compute governance</div>
+      </a>
+      <a href="/paper" class="quick-link">
+        <div class="quick-link-title">📄 Research Paper</div>
+        <div class="quick-link-desc">Constitutional compute brokerage framework</div>
+      </a>
+      <a href="/reproducibility" class="quick-link">
+        <div class="quick-link-title">🔄 Reproducibility Guide</div>
+        <div class="quick-link-desc">Complete replication instructions</div>
+      </a>
+      <a href="/readme" class="quick-link">
+        <div class="quick-link-title">📘 Project README</div>
+        <div class="quick-link-desc">Framework overview and usage guide</div>
+      </a>
+      <a href="/chatbot" class="quick-link">
+        <div class="quick-link-title">🤖 AI Assistant</div>
+        <div class="quick-link-desc">Chat with our Constitutional AI about the platform</div>
+      </a>
+      <a href="/docs" class="quick-link">
+        <div class="quick-link-title">🔗 API Documentation</div>
+        <div class="quick-link-desc">Interactive FastAPI docs and endpoints</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📈 SDLC Scores Over Time</h3>
+    <canvas id="trend"></canvas>
+    <div class="muted">Weighted total: Rigor(30%) + Repro(15%) + Safety(15%) + Reliability(10%) + Efficiency(10%) + Delivery(10%) + Impact(10%)</div>
+  </div>
+
+  <div class="card">
+    <h3>🧪 Recent Experiments</h3>
+    <table id="tbl"><thead>
+      <tr><th>ID</th><th>Project</th><th>Phase</th><th>Total %</th><th>Created</th><th>Notes</th></tr>
+    </thead><tbody></tbody></table>
+    <div class="muted">POST JSON to <code>/api/experiment</code> to log new runs. See paper template for scoring rubric.</div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Sample Logging</h3>
+    <pre style="background:#f3f4f6; padding:12px; border-radius:8px; overflow-x:auto; font-size:12px;">
+import requests
+payload = {
+  "project": "compute-brokerage-mvp",
+  "phase": "Validate", 
+  "scores": {"rigor":4, "repro":3, "safety":4, "reliability":3, "efficiency":3, "delivery":4, "impact":3},
+  "notes": "Marketplace A vs B ablations complete; add CI covering preemptions.",
+  "tags": ["market", "ablations"]
+}
+requests.post("http://127.0.0.1:8000/api/experiment", json=payload)</pre>
+  </div>
+
+<script>
+async function fetchJSON(url){ const r = await fetch(url); return r.json(); }
+async function init(){
+  try {
+    const sum = await fetchJSON('/api/summary');
+    const ctx = document.getElementById('trend').getContext('2d');
+    const labels = sum.series.map(s => new Date(s.t).toLocaleString());
+    const data = sum.series.map(s => s.total);
+    
+    new Chart(ctx, { 
+      type: 'line', 
+      data: { 
+        labels, 
+        datasets: [{ 
+          label: 'SDLC Total %', 
+          data,
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          tension: 0.1
+        }] 
+      }, 
+      options: { 
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      } 
+    });
+
+    const exps = await fetchJSON('/api/experiments');
+    const tbody = document.querySelector('#tbl tbody');
+    tbody.innerHTML = '';
+    
+    // Update stats
+    document.getElementById('totalExps').textContent = exps.items.length;
+    if (exps.items.length > 0) {
+      const avgScore = (exps.items.reduce((acc, item) => acc + item.total, 0) / exps.items.length).toFixed(1);
+      document.getElementById('avgScore').textContent = avgScore + '%';
+      document.getElementById('lastScore').textContent = exps.items[0].total + '%';
+    }
+    
+    exps.items.forEach(it => {
+      const tr = document.createElement('tr');
+      const notes = (it.payload.notes||'').slice(0,60) + (it.payload.notes?.length > 60 ? '...' : '');
+      const createdAt = new Date(it.created_at).toLocaleDateString() + ' ' + new Date(it.created_at).toLocaleTimeString();
+      tr.innerHTML = `<td>${it.id}</td><td>${it.project}</td><td>${it.phase}</td><td><strong>${it.total}%</strong></td><td>${createdAt}</td><td>${notes}</td>`;
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    console.error('Dashboard init failed:', err);
+    document.querySelector('#trend').parentElement.innerHTML = '<p style="color:red;">Failed to load data. Make sure the API is running.</p>';
+  }
+}
+init();
+</script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "customer_demographics": {
+    "by_company_size": [
+      {
+        "size": "medium",
+        "count": 1,
+        "avg_spend": 15000.0
+      },
+      {
+        "size": "startup",
+        "count": 1,
+        "avg_spend": 5000.0
+      }
+    ],
+    "by_use_case": [
+      {
+        "use_case": "research",
+        "count": 1
+      },
+      {
+        "use_case": "training",
+        "count": 1
+      }
+    ]
+  },
+  "feedback_analysis": {
+    "by_category": [],
+    "overall_metrics": {
+      "avg_rating": null,
+      "avg_purchase_intent": null,
+      "nps_score": null
+    }
+  },
+  "pain_points": {
+    "top_pain_points": [
+      {
+        "pain_point": "High costs",
+        "mentions": 2
+      },
+      {
+        "pain_point": "Resource availability",
+        "mentions": 1
+      },
+      {
+        "pain_point": "Unpredictable pricing",
+        "mentions": 1
+      },
+      {
+        "pain_point": "Compliance/governance",
+        "mentions": 1
+      },
+      {
+        "pain_point": "Technical complexity",
+        "mentions": 1
+      }
+    ]
+  }
+}
